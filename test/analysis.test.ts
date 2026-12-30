@@ -33,6 +33,26 @@ describe("extractAnalysis", () => {
     expect(() => extractAnalysis("I cannot analyze this diff.")).toThrow("no JSON object found");
   });
 
+  test("defaults optional fields omitted by CLI backends", () => {
+    const parsed = extractAnalysis(
+      JSON.stringify({
+        title: "t",
+        summary: "s",
+        sections: [
+          {
+            heading: "h",
+            intro: "i",
+            snippets: [{ hunk_id: "h1", from: 2, to: 4 }],
+          },
+        ],
+      }),
+    );
+    expect(parsed.diagram).toBe("");
+    expect(parsed.notes).toEqual([]);
+    expect(parsed.sections[0].diagram).toBe("");
+    expect(parsed.sections[0].snippets[0].note).toBe("");
+  });
+
   test("throws when the JSON does not match the schema", () => {
     expect(() => extractAnalysis('{"title": "t"}')).toThrow();
   });
