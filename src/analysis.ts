@@ -3,23 +3,23 @@ import { z } from "zod";
 export const AnalysisSchema = z.object({
   title: z.string(),
   summary: z.string(),
-  diagram: z.string(),
+  diagram: z.string().default(""),
   sections: z.array(
     z.object({
       heading: z.string(),
       intro: z.string(),
-      diagram: z.string(),
+      diagram: z.string().default(""),
       snippets: z.array(
         z.object({
           hunk_id: z.string(),
           from: z.number().nullable(),
           to: z.number().nullable(),
-          note: z.string(),
+          note: z.string().default(""),
         }),
       ),
     }),
   ),
-  notes: z.array(z.string()),
+  notes: z.array(z.string()).default([]),
 });
 
 export type Analysis = z.infer<typeof AnalysisSchema>;
